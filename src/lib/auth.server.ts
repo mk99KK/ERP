@@ -6,7 +6,16 @@ import { dash } from "@better-auth/infra";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 const BETTER_AUTH_SECRET = process.env.BETTER_AUTH_SECRET;
-const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL ?? "http://localhost:8080";
+
+// Automatically detect Vercel deployment URL if BETTER_AUTH_URL isn't explicitly set
+const getBaseURL = () => {
+  if (process.env.BETTER_AUTH_URL) return process.env.BETTER_AUTH_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:8080";
+};
+
+const BETTER_AUTH_URL = getBaseURL();
 
 if (!MONGODB_URI) {
   throw new Error("Please define MONGODB_URI in .env");
