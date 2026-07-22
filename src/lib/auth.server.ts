@@ -32,6 +32,7 @@ export const auth = betterAuth({
   database: mongodbAdapter(client.db()),
   trustedOrigins: [
     BETTER_AUTH_URL,
+    "https://nexus-one-wine-84.vercel.app",
     "http://localhost:8080",
     "http://localhost:8081",
     "http://localhost:8082",
