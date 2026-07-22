@@ -7,12 +7,12 @@ import { dash } from "@better-auth/infra";
 const MONGODB_URI = process.env.MONGODB_URI;
 const BETTER_AUTH_SECRET = process.env.BETTER_AUTH_SECRET;
 
-// Automatically detect Vercel deployment URL if BETTER_AUTH_URL isn't explicitly set
+// We MUST rely on the explicit BETTER_AUTH_URL because Vercel uses multiple alias domains
+// (e.g. branch URLs, commit URLs, production URLs). If we use VERCEL_URL, it will be the deployment URL,
+// which will NOT match the production URL when the user visits it, causing a 403 CSRF origin mismatch.
 const getBaseURL = () => {
   if (process.env.BETTER_AUTH_URL) return process.env.BETTER_AUTH_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return "http://localhost:8080";
+  return "https://nexus-one-wine-84.vercel.app"; // Default to the known production domain
 };
 
 const BETTER_AUTH_URL = getBaseURL();
